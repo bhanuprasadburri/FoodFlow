@@ -97,36 +97,29 @@ Use bun for the package manager.
 
 ## Setup
 
-### Prerequisites
-
-- [Bun](https://bun.sh/) installed
-- Access to the project's Convex development deployment and its required environment variables
-
 ### Run the project locally
 
-1. Install dependencies from the repository root:
+Install dependencies from the repository root:
 
-   ```bash
-   bun install
-   ```
+```bash
+bun install
+```
 
-2. Start the Convex backend development process in a terminal. This watches the Convex functions and syncs them to the configured development deployment:
+Start the Convex backend development process in one terminal. This runs the backend functions and keeps them synchronized with the project's configured Convex development deployment:
 
-   ```bash
-   bunx convex dev
-   ```
+```bash
+bunx convex dev
+```
 
-   Keep this process running. On first setup, follow the prompts to sign in and select or configure the project's Convex development deployment. The backend also needs the server environment variables described below.
+In a second terminal, start the frontend Vite development server:
 
-3. In a second terminal, start the Vite frontend:
+```bash
+bun run dev
+```
 
-   ```bash
-   bun run dev
-   ```
+Open [http://localhost:3000](http://localhost:3000) in your browser. Keep both terminal processes running while developing.
 
-4. Open [http://localhost:3000](http://localhost:3000).
-
-The frontend and Convex development process run side by side; `convex dev` connects to the configured Convex development deployment, so it requires network access. The project already has `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` configured for its development environment. To use a separate local Convex deployment instead, configure that deployment with the Convex CLI and its local environment variables first.
+**Backend note:** The project is configured with Convex development environment variables. `bunx convex dev` runs the Convex development workflow and connects to the configured Convex deployment; it does not host the Convex service itself at `localhost`. The frontend runs locally at `http://localhost:3000` and connects to Convex using `VITE_CONVEX_URL`. Convex CLI setup may prompt you to sign in or choose/configure a development deployment on first run.
 
 ## Environment Variables
 
