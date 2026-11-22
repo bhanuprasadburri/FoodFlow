@@ -357,6 +357,20 @@ await ctx.runMutation(internal.users.update, {
 ```
 
 
+## Run this project in localhost
+Run this project from its repository root:
+
+bash
+cd /path/to/FoodFlow
+bun install
+bunx convex dev
+Then open a second terminal in the same project and run:
+
+bash
+cd /path/to/FoodFlow
+bun run dev
+The frontend should be available at http://localhost:3000.
+
 ## Common Convex Mistakes To Avoid
 
 When using convex, make sure:
