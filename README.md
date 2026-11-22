@@ -76,6 +76,8 @@ Each user type gets a dedicated experience rather than a generic dashboard.
                   ┌───────┴───────┐
                   │               │
                Employee         Admin
+```
+
 This project uses the following tech stack:
 - Vite
 - Typescript
@@ -95,7 +97,36 @@ Use bun for the package manager.
 
 ## Setup
 
-This project is set up already and running on a cloud environment, as well as a convex development in the sandbox.
+### Prerequisites
+
+- [Bun](https://bun.sh/) installed
+- Access to the project's Convex development deployment and its required environment variables
+
+### Run the project locally
+
+1. Install dependencies from the repository root:
+
+   ```bash
+   bun install
+   ```
+
+2. Start the Convex backend development process in a terminal. This watches the Convex functions and syncs them to the configured development deployment:
+
+   ```bash
+   bunx convex dev
+   ```
+
+   Keep this process running. On first setup, follow the prompts to sign in and select or configure the project's Convex development deployment. The backend also needs the server environment variables described below.
+
+3. In a second terminal, start the Vite frontend:
+
+   ```bash
+   bun run dev
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000).
+
+The frontend and Convex development process run side by side; `convex dev` connects to the configured Convex development deployment, so it requires network access. The project already has `CONVEX_DEPLOYMENT` and `VITE_CONVEX_URL` configured for its development environment. To use a separate local Convex deployment instead, configure that deployment with the Convex CLI and its local environment variables first.
 
 ## Environment Variables
 
@@ -298,12 +329,12 @@ You will be implementing the convex backend. Follow your knowledge of convex and
 
 ## The Convex Schema
 
-You must correctly follow the convex schema implementation.
+You must correctly follow the Convex schema implementation.
 
 The schema is defined in `src/convex/schema.ts`.
 
 Do not include the `_id` and `_creationTime` fields in your queries (it is included by default for each table).
-Do not index `_creationTime` as it is indexed for you. Never have duplicate indexes.
+Do not index `_creationTime`. Never have duplicate indexes.
 
 
 ## Convex Actions: Using CRUD operations
